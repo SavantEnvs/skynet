@@ -1,0 +1,10 @@
+project: savantenvs/skynet
+target: crypt
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/crypt/testsuite
+
+cmds:
+  - cmd: /mayhem/fuzz_crypt
+    libfuzzer: true
+    timeout: 5

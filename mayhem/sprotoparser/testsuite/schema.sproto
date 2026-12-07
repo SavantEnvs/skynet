@@ -1,0 +1,55 @@
+.package {
+	type 0 : integer
+	session 1 : integer
+	ud 2 : string
+}
+
+.Phone {
+	number 0 : string
+	type 1 : integer
+}
+
+.Person {
+	name 0 : string
+	id 1 : integer
+	email 2 : string
+	phone 3 : *Phone
+	admin 4 : boolean
+	score 5 : double
+	money 6 : integer(2)
+	blob 7 : binary
+	tags 8 : *string
+	nums 9 : *integer
+	flags 10 : *boolean
+	reals 11 : *double
+}
+
+.AddressBook {
+	person 0 : *Person(id)
+	others 1 : *Person
+	kv 2 : *Phone(number)
+}
+
+handshake 1 {
+	response {
+		msg 0 : string
+	}
+}
+
+get 2 {
+	request {
+		what 0 : string
+	}
+	response {
+		result 0 : AddressBook
+	}
+}
+
+set 3 {
+	request {
+		book 0 : AddressBook
+		who 1 : Person
+	}
+}
+
+quit 4 {}

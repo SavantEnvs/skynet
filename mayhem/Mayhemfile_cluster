@@ -1,0 +1,10 @@
+project: savantenvs/skynet
+target: cluster
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/cluster/testsuite
+
+cmds:
+  - cmd: /mayhem/fuzz_cluster
+    libfuzzer: true
+    timeout: 5

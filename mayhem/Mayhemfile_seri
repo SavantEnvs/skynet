@@ -1,0 +1,10 @@
+project: savantenvs/skynet
+target: seri
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/seri/testsuite
+
+cmds:
+  - cmd: /mayhem/fuzz_seri
+    libfuzzer: true
+    timeout: 5
