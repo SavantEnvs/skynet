@@ -1,0 +1,10 @@
+project: savantenvs/skynet
+target: mongo
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/mongo/testsuite
+
+cmds:
+  - cmd: /mayhem/fuzz_mongo
+    libfuzzer: true
+    timeout: 5

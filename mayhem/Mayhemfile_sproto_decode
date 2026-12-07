@@ -1,0 +1,10 @@
+project: savantenvs/skynet
+target: sproto_decode
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/sproto_decode/testsuite
+
+cmds:
+  - cmd: /mayhem/fuzz_sproto_decode
+    libfuzzer: true
+    timeout: 5

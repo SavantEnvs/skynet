@@ -1,0 +1,7 @@
+.a { x 0 : integer
+ y 1 : *string
+ z 2 : integer(3)
+ b 3 : binary }
+.b { m 0 : *a(x) }
+foo 1 { request { a 0 : a } response a }
+bar 2 { response nil }

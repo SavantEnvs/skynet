@@ -1,0 +1,13 @@
+-- mayhem/tests/config.test: a standalone skynet node (harbor 0, no listening sockets) whose start
+-- service, mayhem/tests/mayhem_runtests.lua, runs upstream's offline test/*.lua and aborts the node.
+root = "./"
+thread = 4
+logger = nil
+harbor = 0
+start = "mayhem_runtests"
+bootstrap = "snlua bootstrap"
+luaservice = root.."service/?.lua;"..root.."test/?.lua;"..root.."mayhem/tests/?.lua"
+lualoader = root.."lualib/loader.lua"
+lua_path = root.."lualib/?.lua;"..root.."lualib/?/init.lua"
+lua_cpath = root.."luaclib/?.so"
+cpath = root.."cservice/?.so"
